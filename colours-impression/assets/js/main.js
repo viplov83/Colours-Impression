@@ -16,15 +16,50 @@
     });
   }
 
-  /* Real logo image: swap in when assets/img/logo.png is available */
+  /* Logo: accept png, jpg, jpeg, webp or svg */
   var brands = document.querySelectorAll('.brand');
   if (brands.length) {
-    var probe = new Image();
-    probe.onload = function () {
-      brands.forEach(function (b) { b.classList.add('has-logo'); });
+    var logoFiles = [
+      'assets/img/logo.png',
+      'assets/img/logo.jpg',
+      'assets/img/logo.jpeg',
+      'assets/img/logo.webp',
+      'assets/img/logo.svg'
+    ];
+    var tryLogo = function (n) {
+      if (n >= logoFiles.length) { return; }
+      var probe = new Image();
+      probe.onload = function () {
+        Array.prototype.forEach.call(brands, function (b) {
+          b.style.backgroundImage = 'url("' + logoFiles[n] + '")';
+          b.classList.add('has-logo');
+        });
+      };
+      probe.onerror = function () { tryLogo(n + 1); };
+      probe.src = logoFiles[n];
     };
-    probe.src = 'assets/img/logo.png';
+    tryLogo(0);
   }
+
+  /* Banner images: accept jpg, jpeg, png or webp */
+  var EXTS = ['.jpg', '.jpeg', '.png', '.webp'];
+  Array.prototype.forEach.call(document.querySelectorAll('.hero-slide img'), function (img) {
+    var src = img.getAttribute('src') || '';
+    var dot = src.lastIndexOf('.');
+    var base = dot > -1 ? src.slice(0, dot) : src;
+    var current = dot > -1 ? src.slice(dot).toLowerCase() : '';
+    var start = EXTS.indexOf(current);
+    var i = start > -1 ? start : 0;
+
+    var tryNext = function () {
+      i += 1;
+      if (i >= EXTS.length) { img.remove(); return; }
+      img.src = base + EXTS[i];
+    };
+
+    img.addEventListener('error', tryNext);
+    if (img.complete && img.naturalWidth === 0) { tryNext(); }
+  });
 
   /* Hero banner carousel */
   var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
@@ -64,12 +99,6 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduce) { start(); }
   }
-
-  /* Drop banner images that fail to load so the branded fallback shows */
-  Array.prototype.forEach.call(document.querySelectorAll('.hero-slide img'), function (img) {
-    img.addEventListener('error', function () { img.remove(); });
-    if (img.complete && img.naturalWidth === 0) { img.remove(); }
-  });
 
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && items.length) {
