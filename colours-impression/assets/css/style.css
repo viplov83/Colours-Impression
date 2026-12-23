@@ -99,11 +99,11 @@ ul{margin:0;padding:0;list-style:none}
 .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
 .hero-slide.is-active{opacity:1}
 .hero-slide img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;
   transform:scale(1.08);transition:transform 8s linear;
 }
 .hero-slide.is-active img{transform:scale(1)}
-.hero-slide-fallback{
+.hero-slide-fallback{z-index:1;
   position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;
   background:linear-gradient(150deg,#FBA17E 0%,#F9B592 55%,#F7D794 100%);color:#EE6200;
 }
