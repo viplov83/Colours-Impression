@@ -1,6 +1,7 @@
 (function () {
   'use strict';
 
+  /* ---------- Mobile navigation ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('nav');
   if (toggle && nav) {
@@ -16,7 +17,7 @@
     });
   }
 
-  /* Logo: accept png, jpg, jpeg, webp or svg */
+  /* ---------- Logo: accept png, jpg, jpeg, webp or svg ---------- */
   var brands = document.querySelectorAll('.brand');
   if (brands.length) {
     var logoFiles = [
@@ -41,7 +42,7 @@
     tryLogo(0);
   }
 
-  /* Banner images: accept jpg, jpeg, png or webp */
+  /* ---------- Banner images: accept jpg, jpeg, png or webp ---------- */
   var EXTS = ['.jpg', '.jpeg', '.png', '.webp'];
   Array.prototype.forEach.call(document.querySelectorAll('.hero-slide img'), function (img) {
     var src = img.getAttribute('src') || '';
@@ -61,7 +62,7 @@
     if (img.complete && img.naturalWidth === 0) { tryNext(); }
   });
 
-  /* Hero banner carousel */
+  /* ---------- Hero banner carousel ---------- */
   var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
   var dots = Array.prototype.slice.call(document.querySelectorAll('.hero-dot'));
   if (slides.length > 1) {
@@ -70,7 +71,11 @@
 
     var show = function (n) {
       index = (n + slides.length) % slides.length;
-      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === index); });
+      slides.forEach(function (s, i) {
+        var active = i === index;
+        s.classList.toggle('is-active', active);
+        s.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
       dots.forEach(function (d, i) {
         d.classList.toggle('is-active', i === index);
         d.setAttribute('aria-current', i === index ? 'true' : 'false');
@@ -78,7 +83,7 @@
     };
 
     var stop = function () { if (timer) { clearInterval(timer); timer = null; } };
-    var start = function () { stop(); timer = setInterval(function () { show(index + 1); }, 5000); };
+    var start = function () { stop(); timer = setInterval(function () { show(index + 1); }, 6000); };
 
     dots.forEach(function (d, i) {
       d.addEventListener('click', function () { show(i); start(); });
@@ -100,6 +105,54 @@
     if (!reduce) { start(); }
   }
 
+  /* ---------- Multi-select dropdown ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-multiselect]'), function (root) {
+    var button = root.querySelector('.multiselect-toggle');
+    var panel = root.querySelector('.multiselect-panel');
+    var valueEl = root.querySelector('.multiselect-value');
+    var boxes = Array.prototype.slice.call(root.querySelectorAll('input[type="checkbox"]'));
+    if (!button || !panel || !valueEl) { return; }
+
+    var placeholder = valueEl.textContent;
+
+    var refresh = function () {
+      var picked = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+      if (!picked.length) {
+        valueEl.textContent = placeholder;
+        valueEl.classList.add('is-placeholder');
+      } else if (picked.length <= 2) {
+        valueEl.textContent = picked.join(', ');
+        valueEl.classList.remove('is-placeholder');
+      } else {
+        valueEl.textContent = picked.length + ' products selected';
+        valueEl.classList.remove('is-placeholder');
+      }
+    };
+
+    var close = function () {
+      panel.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+    };
+
+    button.addEventListener('click', function () {
+      var open = panel.hidden;
+      panel.hidden = !open;
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    boxes.forEach(function (b) { b.addEventListener('change', refresh); });
+
+    document.addEventListener('click', function (e) {
+      if (!root.contains(e.target)) { close(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { close(); }
+    });
+
+    refresh();
+  });
+
+  /* ---------- Scroll reveal ---------- */
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && items.length) {
     var io = new IntersectionObserver(function (entries) {
@@ -115,9 +168,11 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
+  /* ---------- Footer year ---------- */
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
+  /* ---------- Enquiry form ---------- */
   var form = document.getElementById('enquiry-form');
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -129,21 +184,23 @@
         return el && el.value ? el.value.trim() : '';
       };
 
+      var products = Array.prototype.slice
+        .call(form.querySelectorAll('input[name="product"]:checked'))
+        .map(function (c) { return c.value; });
+
       var lines = [
         'New enquiry - Colours Impression',
         '',
         'Name: ' + get('name'),
-        'Company: ' + (get('company') || '-'),
-        'Phone: ' + get('phone'),
         'Email: ' + get('email'),
-        'Product: ' + (get('product') || '-'),
-        'Quantity: ' + (get('quantity') || '-'),
+        'Phone: ' + get('phone'),
+        'Products: ' + (products.length ? products.join(', ') : '-'),
         '',
-        'Requirements:',
+        'Message:',
         get('message') || '-'
       ];
       var text = lines.join('\n');
-      var subject = 'Website enquiry - ' + (get('product') || 'Stamping products');
+      var subject = 'Website enquiry - ' + (products.length ? products.join(', ') : 'Stamping products');
 
       var wa = document.getElementById('success-wa');
       var mail = document.getElementById('success-mail');
@@ -156,6 +213,9 @@
         success.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       form.reset();
+      Array.prototype.forEach.call(form.querySelectorAll('input[type="checkbox"]'), function (b) {
+        b.dispatchEvent(new Event('change'));
+      });
     });
   }
 })();
