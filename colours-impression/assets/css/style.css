@@ -328,3 +328,11 @@ ul{margin:0;padding:0;list-style:none}
   .hero-actions .btn{width:100%}
   .brand.has-logo{width:200px;height:52px}
 }
+
+/* Hero scrim override: neutral fade, no coral tint on banner images */
+.hero-scrim{
+  background:linear-gradient(100deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.86) 30%,rgba(255,255,255,.42) 52%,rgba(255,255,255,0) 72%);
+}
+@media (max-width:1000px){
+  .hero-scrim{background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 55%,rgba(255,255,255,.55) 100%)}
+}
