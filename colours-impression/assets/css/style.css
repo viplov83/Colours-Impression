@@ -70,7 +70,7 @@ ul{margin:0;padding:0;list-style:none}
 .brand-name{font-family:var(--font-head);font-weight:600;font-size:1.22rem;letter-spacing:.09em;color:#2FC4A0}
 .brand-sub{font-family:var(--font-head);font-weight:500;font-size:.6rem;letter-spacing:.42em;color:#F8577F;margin-top:5px}
 .brand.has-logo{
-  width:200px;height:50px;
+  width:280px;height:70px;
   background:url("assets/img/logo.png") no-repeat left center/contain;
 }
 .brand.has-logo .brand-mark,.brand.has-logo .brand-text{display:none}
@@ -326,5 +326,5 @@ ul{margin:0;padding:0;list-style:none}
   .wa-float span{display:none}
   .wa-float{padding:15px;border-radius:50%}
   .hero-actions .btn{width:100%}
-  .brand.has-logo{width:160px;height:42px}
+  .brand.has-logo{width:200px;height:52px}
 }
