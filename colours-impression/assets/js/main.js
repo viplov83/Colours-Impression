@@ -172,50 +172,75 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
-  /* ---------- Enquiry form ---------- */
-  var form = document.getElementById('enquiry-form');
-  if (form) {
-    form.addEventListener('submit', function (e) {
+  /* ---------- Forms ---------- */
+  var readForm = function (form) {
+    var get = function (name) {
+      var el = form.elements[name];
+      return el && el.value ? el.value.trim() : '';
+    };
+    var products = Array.prototype.slice
+      .call(form.querySelectorAll('input[name="product"]:checked'))
+      .map(function (c) { return c.value; });
+    return { get: get, products: products };
+  };
+
+  var finish = function (form, text, subject) {
+    var wa = document.getElementById('success-wa');
+    var mail = document.getElementById('success-mail');
+    if (wa) wa.href = 'https://wa.me/919560725999?text=' + encodeURIComponent(text);
+    if (mail) mail.href = 'mailto:sales@coloursimpression.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+
+    var success = document.getElementById('form-success');
+    if (success) {
+      success.classList.add('show');
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll('input[type="checkbox"]'), function (b) {
+      b.dispatchEvent(new Event('change'));
+    });
+  };
+
+  var enquiry = document.getElementById('enquiry-form');
+  if (enquiry) {
+    enquiry.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-
-      var get = function (name) {
-        var el = form.elements[name];
-        return el && el.value ? el.value.trim() : '';
-      };
-
-      var products = Array.prototype.slice
-        .call(form.querySelectorAll('input[name="product"]:checked'))
-        .map(function (c) { return c.value; });
-
-      var lines = [
+      if (!enquiry.checkValidity()) { enquiry.reportValidity(); return; }
+      var f = readForm(enquiry);
+      var text = [
         'New enquiry - Colours Impression',
         '',
-        'Name: ' + get('name'),
-        'Email: ' + get('email'),
-        'Phone: ' + get('phone'),
-        'Products: ' + (products.length ? products.join(', ') : '-'),
+        'Name: ' + f.get('name'),
+        'Email: ' + f.get('email'),
+        'Phone: ' + f.get('phone'),
+        'Products: ' + (f.products.length ? f.products.join(', ') : '-'),
         '',
         'Message:',
-        get('message') || '-'
-      ];
-      var text = lines.join('\n');
-      var subject = 'Website enquiry - ' + (products.length ? products.join(', ') : 'Stamping products');
+        f.get('message') || '-'
+      ].join('\n');
+      finish(enquiry, text, 'Website enquiry - ' + (f.products.length ? f.products.join(', ') : 'Stamping products'));
+    });
+  }
 
-      var wa = document.getElementById('success-wa');
-      var mail = document.getElementById('success-mail');
-      if (wa) wa.href = 'https://wa.me/919560725999?text=' + encodeURIComponent(text);
-      if (mail) mail.href = 'mailto:sales@coloursimpression.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-
-      var success = document.getElementById('form-success');
-      if (success) {
-        success.classList.add('show');
-        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      form.reset();
-      Array.prototype.forEach.call(form.querySelectorAll('input[type="checkbox"]'), function (b) {
-        b.dispatchEvent(new Event('change'));
-      });
+  var quote = document.getElementById('quote-form');
+  if (quote) {
+    quote.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!quote.checkValidity()) { quote.reportValidity(); return; }
+      var f = readForm(quote);
+      var text = [
+        'New quote request - Colours Impression',
+        '',
+        'Products: ' + (f.products.length ? f.products.join(', ') : '-'),
+        'Quantity: ' + (f.get('quantity') || '-') + ' pcs',
+        'Matter: ' + (f.get('matter') || '-'),
+        'State: ' + (f.get('state') || '-'),
+        'City: ' + (f.get('city') || '-'),
+        'Address: ' + (f.get('address') || '-'),
+        'Phone: ' + f.get('phone'),
+        'Email: ' + f.get('email')
+      ].join('\n');
+      finish(quote, text, 'Quote request - ' + (f.products.length ? f.products.join(', ') : 'Stamping products'));
     });
   }
 })();
