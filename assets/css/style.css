@@ -322,7 +322,7 @@ ul{margin:0;padding:0;list-style:none}
 .site-footer a:hover{color:var(--orange)}
 .footer-brand .brand-name{color:#5FE3C0}
 .footer-brand .brand-sub{color:#FF7FA0}
-.footer-brand .brand.has-logo{width:520px;max-width:100%;height:192px}
+.footer-brand .brand.has-logo{width:260px;height:96px}
 .footer-brand p{margin-top:16px;max-width:38ch}
 .footer-links li{margin-bottom:10px}
 .footer-contact li{margin-bottom:12px;display:flex;gap:10px;color:#B3A69D}
@@ -375,5 +375,5 @@ ul{margin:0;padding:0;list-style:none}
   .wa-float{padding:15px;border-radius:50%}
   .hero-actions .btn{width:100%}
   .brand.has-logo{width:180px;height:64px}
-  .footer-brand .brand.has-logo{width:280px;height:104px}
+  .footer-brand .brand.has-logo{width:180px;height:64px}
 }
