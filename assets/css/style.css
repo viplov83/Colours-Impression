@@ -377,3 +377,17 @@ ul{margin:0;padding:0;list-style:none}
   .brand.has-logo{width:180px;height:64px}
   .footer-brand .brand.has-logo{width:180px;height:64px}
 }
+
+/* Footer social icons */
+.social{display:flex;gap:12px;margin-top:20px}
+.social-item{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.08);color:#D9CEC6;
+  border:1px solid rgba(255,255,255,.14);
+}
+.social-item svg{width:19px;height:19px}
+a.social-item{
+  background:#25D366;color:#fff;border-color:#25D366;
+  transition:transform .18s ease,background .18s ease;
+}
+a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
