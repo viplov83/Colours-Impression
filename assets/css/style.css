@@ -394,3 +394,19 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
 /* Leadership photos */
 .avatar{position:relative;overflow:hidden;width:96px;height:96px}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+/* Leadership cards */
+.leader{padding:0;overflow:hidden}
+.leader-photo{
+  position:relative;aspect-ratio:4/3;max-height:400px;
+  background:linear-gradient(140deg,var(--coral),var(--deep));
+  display:grid;place-items:center;overflow:hidden;
+}
+.leader-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.leader-initials{font-family:var(--font-head);font-weight:600;font-size:2.4rem;color:#fff;letter-spacing:.06em}
+.leader-body{padding:26px 28px 30px}
+.leader-body h3{margin-bottom:.15em}
+.leader-body .role{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--deep);font-weight:600;margin-bottom:.9em}
+.leader-body p{font-size:.95rem;color:var(--muted);margin-bottom:.7em}
+.leader-body p:last-child{margin-bottom:0}
+.leader-body strong{color:var(--ink)}
+@media (max-width:760px){.grid-2{grid-template-columns:1fr}}
