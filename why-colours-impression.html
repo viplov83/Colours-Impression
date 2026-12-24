@@ -14,14 +14,19 @@
 <style>
   .why-hero{
     position:relative;overflow:hidden;display:flex;align-items:center;
-    min-height:clamp(320px,44vh,480px);
+    min-height:clamp(340px,46vh,500px);
     padding:clamp(48px,6vw,80px) 0;
-    background:
-      linear-gradient(100deg, rgba(251,161,126,.95) 0%, rgba(251,161,126,.88) 38%, rgba(247,215,148,.55) 68%, rgba(247,215,148,.18) 100%),
-      url("assets/img/why-hero.jpg") center/cover no-repeat,
-      linear-gradient(150deg,#FBA17E 0%,#F9B592 55%,#F7D794 100%);
+    background:linear-gradient(150deg,#FBA17E 0%,#F9B592 55%,#F7D794 100%);
   }
-  .why-hero .container{position:relative;z-index:2}
+  .why-hero-img{
+    position:absolute;inset:0;width:100%;height:100%;z-index:1;
+    object-fit:contain;object-position:center right;
+  }
+  .why-hero-scrim{
+    position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:linear-gradient(100deg, rgba(251,161,126,.97) 0%, rgba(251,161,126,.93) 36%, rgba(247,215,148,.55) 62%, rgba(247,215,148,.12) 100%);
+  }
+  .why-hero .container{position:relative;z-index:3}
   .why-hero h1{color:#1A120C;max-width:22ch}
   .why-hero p{color:#2E241D;max-width:72ch;margin-bottom:0}
 
@@ -39,7 +44,7 @@
   }
   .why-media img{
     position:absolute;inset:0;width:100%;height:100%;
-    object-fit:cover;z-index:2;
+    object-fit:contain;z-index:2;
   }
   .why-media-fallback{
     position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:var(--deep);
@@ -63,12 +68,10 @@
     .why-row,.why-row--alt{grid-template-columns:1fr;gap:26px}
     .why-row--alt .why-media{order:-1}
     .why-media{aspect-ratio:16/10}
-    .why-hero{
-      min-height:clamp(300px,40vh,400px);
-      background:
-        linear-gradient(180deg, rgba(251,161,126,.96) 0%, rgba(251,161,126,.9) 55%, rgba(247,215,148,.72) 100%),
-        url("assets/img/why-hero.jpg") center/cover no-repeat,
-        linear-gradient(150deg,#FBA17E 0%,#F9B592 55%,#F7D794 100%);
+    .why-hero{min-height:clamp(300px,40vh,420px)}
+    .why-hero-img{object-position:center top}
+    .why-hero-scrim{
+      background:linear-gradient(180deg, rgba(251,161,126,.97) 0%, rgba(251,161,126,.93) 55%, rgba(247,215,148,.75) 100%);
     }
   }
 </style>
@@ -99,6 +102,9 @@
 <main>
 
   <section class="why-hero">
+    <img class="why-hero-img" src="assets/img/why-hero.png" alt=""
+         onerror="this.onerror=function(){this.remove()};this.src='assets/img/why-hero.jpg'">
+    <div class="why-hero-scrim"></div>
     <div class="container">
       <p class="crumbs"><a href="index.html">Home</a> / Why Choose Colours Impression</p>
       <h1>Why Choose Colours Impression?</h1>
@@ -112,7 +118,8 @@
 
         <div class="why-row">
           <div class="why-media">
-            <img src="assets/img/why-1.jpg" alt="Genuine Trodat stamping products" loading="lazy" onerror="this.remove()">
+            <img src="assets/img/why-1.png" alt="Genuine Trodat stamping products" loading="lazy"
+                 onerror="this.onerror=function(){this.remove()};this.src='assets/img/why-1.jpg'">
             <div class="why-media-fallback">
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l5.6 11.4 12.6 1.8-9.1 8.9 2.2 12.5L24 33.7 12.7 39.6l2.2-12.5-9.1-8.9 12.6-1.8z"/></svg>
             </div>
@@ -135,7 +142,8 @@
             <p>Our range also includes essential accessories such as inks and ink pads to support smooth stamping performance. Whether you need stamps for official documentation, business operations, product marking or personal use, we help you choose products that make everyday tasks easier and leave a professional impression.</p>
           </div>
           <div class="why-media">
-            <img src="assets/img/why-2.jpg" alt="Premium quality stamping products" loading="lazy" onerror="this.remove()">
+            <img src="assets/img/why-2.png" alt="Premium quality stamping products" loading="lazy"
+                 onerror="this.onerror=function(){this.remove()};this.src='assets/img/why-2.jpg'">
             <div class="why-media-fallback">
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="27" width="30" height="9" rx="3"/><path d="M16 27v-6a8 8 0 0 1 16 0v6"/><path d="M15 36v5h18v-5"/></svg>
             </div>
@@ -144,7 +152,8 @@
 
         <div class="why-row">
           <div class="why-media">
-            <img src="assets/img/why-3.jpg" alt="Stamping products delivered across India" loading="lazy" onerror="this.remove()">
+            <img src="assets/img/why-3.png" alt="Stamping products delivered across India" loading="lazy"
+                 onerror="this.onerror=function(){this.remove()};this.src='assets/img/why-3.jpg'">
             <div class="why-media-fallback">
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M9 24h30M24 9c3.6 3.9 5.5 9.2 5.5 15S27.6 35.1 24 39c-3.6-3.9-5.5-9.2-5.5-15S20.4 12.9 24 9Z"/></svg>
             </div>
@@ -167,7 +176,8 @@
             <p>We focus on clear communication, helpful assistance and a structured order journey &mdash; from understanding your needs and sharing the proposed impression for approval to production and dispatch. Our goal is simple: to make your experience smooth, reliable and hassle-free, while delivering stamping products that meet your expectations.</p>
           </div>
           <div class="why-media">
-            <img src="assets/img/why-4.jpg" alt="Helping customers choose the right stamp" loading="lazy" onerror="this.remove()">
+            <img src="assets/img/why-4.png" alt="Helping customers choose the right stamp" loading="lazy"
+                 onerror="this.onerror=function(){this.remove()};this.src='assets/img/why-4.jpg'">
             <div class="why-media-fallback">
               <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34 42v-4a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8v4"/><circle cx="22" cy="14" r="7"/><path d="M38 42v-4a8 8 0 0 0-6-7.7"/></svg>
             </div>
