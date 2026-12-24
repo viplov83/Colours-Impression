@@ -13,12 +13,17 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
   .why-hero{
-    position:relative;overflow:hidden;
-    background:linear-gradient(150deg,#FBA17E 0%,#F9B592 55%,#F7D794 100%);
-    padding:clamp(46px,6vw,78px) 0;
+    position:relative;overflow:hidden;display:flex;align-items:center;
+    min-height:clamp(320px,44vh,480px);
+    padding:clamp(48px,6vw,80px) 0;
+    background:
+      linear-gradient(100deg, rgba(251,161,126,.95) 0%, rgba(251,161,126,.88) 38%, rgba(247,215,148,.55) 68%, rgba(247,215,148,.18) 100%),
+      url("assets/img/why-hero.jpg") center/cover no-repeat,
+      linear-gradient(150deg,#FBA17E 0%,#F9B592 55%,#F7D794 100%);
   }
-  .why-hero h1{color:#2A1B0E;max-width:22ch}
-  .why-hero p{color:#4A3524;max-width:72ch;margin-bottom:0}
+  .why-hero .container{position:relative;z-index:2}
+  .why-hero h1{color:#1A120C;max-width:22ch}
+  .why-hero p{color:#2E241D;max-width:72ch;margin-bottom:0}
 
   .why-list{display:flex;flex-direction:column;gap:clamp(48px,7vw,88px)}
   .why-row{
@@ -58,6 +63,13 @@
     .why-row,.why-row--alt{grid-template-columns:1fr;gap:26px}
     .why-row--alt .why-media{order:-1}
     .why-media{aspect-ratio:16/10}
+    .why-hero{
+      min-height:clamp(300px,40vh,400px);
+      background:
+        linear-gradient(180deg, rgba(251,161,126,.96) 0%, rgba(251,161,126,.9) 55%, rgba(247,215,148,.72) 100%),
+        url("assets/img/why-hero.jpg") center/cover no-repeat,
+        linear-gradient(150deg,#FBA17E 0%,#F9B592 55%,#F7D794 100%);
+    }
   }
 </style>
 </head>
