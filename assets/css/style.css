@@ -434,3 +434,29 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
   .hero-dot{background:rgba(255,255,255,.65)}
   .hero-dot.is-active{background:var(--deep)}
 }
+/* Happy customers logo scroller */
+.logo-scroller{position:relative;overflow:hidden}
+.logo-scroller::before,.logo-scroller::after{
+  content:"";position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none;
+}
+.logo-scroller::before{left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
+.logo-scroller::after{right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
+.logo-track{display:flex;gap:24px;width:max-content;animation:logo-scroll 34s linear infinite}
+.logo-scroller:hover .logo-track{animation-play-state:paused}
+@keyframes logo-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.logo-item{
+  flex:0 0 auto;width:170px;height:84px;border-radius:14px;
+  display:grid;place-items:center;padding:14px 18px;
+  background:linear-gradient(150deg,#FFF3E2,#F7D794);
+  border:1px solid var(--line);
+}
+.logo-item img{
+  max-width:100%;max-height:100%;object-fit:contain;
+  filter:grayscale(1);opacity:.8;transition:filter .2s ease,opacity .2s ease;
+}
+.logo-item:hover img{filter:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.logo-track{animation:none}}
+@media (max-width:760px){
+  .logo-item{width:130px;height:68px}
+  .logo-track{gap:16px}
+}
