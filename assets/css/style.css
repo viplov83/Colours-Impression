@@ -525,3 +525,18 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
     aspect-ratio:16/9;
   }
 }
+/* hero-dots-mobile */
+@media (max-width:760px){
+  .hero-controls{position:absolute;top:calc(56.25vw + 10px);bottom:auto;left:0;right:0}
+  .hero-controls .container{justify-content:center}
+  .hero-inner{padding-block:52px 30px}
+}
+
+/* logo-scroll-mobile */
+@media (max-width:760px){
+  .logo-scroller{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .logo-scroller::-webkit-scrollbar{display:none}
+  .logo-scroller::before,.logo-scroller::after{display:none}
+  .logo-track{animation:none;width:max-content;min-width:max-content;padding-inline:22px}
+  .logo-item:nth-child(n+11){display:none}
+}
