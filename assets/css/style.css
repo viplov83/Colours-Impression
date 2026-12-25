@@ -515,3 +515,13 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
   .hero{aspect-ratio:auto;max-height:none;min-height:clamp(600px,80vh,840px)}
   .hero-slide img{object-fit:cover;object-position:center center}
 }
+/* hero-fallback-mobile */
+@media (max-width:760px){
+  .hero-slide-fallback{
+    position:absolute;
+    inset:auto;
+    top:0;left:0;right:0;
+    height:auto;
+    aspect-ratio:16/9;
+  }
+}
