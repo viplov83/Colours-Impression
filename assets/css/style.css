@@ -497,3 +497,16 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
 .logo-track::-webkit-scrollbar{height:6px}
 .logo-track::-webkit-scrollbar-thumb{background:rgba(34,27,22,.2);border-radius:99px}
 .logo-item{flex:0 0 auto;scroll-snap-align:start}
+/* logo-scroller-animate */
+.logo-track{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:24px;
+  width:max-content;
+  min-width:max-content;
+  overflow-x:hidden;
+  animation:logo-scroll 48s linear infinite;
+}
+.logo-item{flex:0 0 auto}
