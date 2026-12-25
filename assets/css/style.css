@@ -460,3 +460,5 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
   .logo-item{width:133px;height:203px}
   .logo-track{gap:16px}
 }
+/* logo-chip-tweak */
+.logo-item{background:#ffffff;border-color:rgba(34,27,22,.12)}
