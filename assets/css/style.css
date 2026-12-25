@@ -479,3 +479,21 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
 @media (max-width:760px){
   .logo-track{gap:16px}
 }
+/* logo-scroller-native */
+.logo-scroller{position:relative;overflow:hidden;width:100%}
+.logo-track{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:24px;
+  width:100%;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  animation:none;
+  padding-bottom:8px;
+}
+.logo-track::-webkit-scrollbar{height:6px}
+.logo-track::-webkit-scrollbar-thumb{background:rgba(34,27,22,.2);border-radius:99px}
+.logo-item{flex:0 0 auto;scroll-snap-align:start}
