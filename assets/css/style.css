@@ -441,11 +441,11 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
 }
 .logo-scroller::before{left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
 .logo-scroller::after{right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
-.logo-track{display:flex;gap:24px;width:max-content;animation:logo-scroll 34s linear infinite}
+.logo-track{display:flex;gap:24px;width:max-content;animation:logo-scroll 48s linear infinite}
 .logo-scroller:hover .logo-track{animation-play-state:paused}
 @keyframes logo-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .logo-item{
-  flex:0 0 auto;width:170px;height:84px;border-radius:14px;
+  flex:0 0 auto;width:173px;height:87px;border-radius:14px;
   display:grid;place-items:center;padding:14px 18px;
   background:linear-gradient(150deg,#FFF3E2,#F7D794);
   border:1px solid var(--line);
@@ -457,6 +457,6 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
 .logo-item:hover img{filter:none;opacity:1}
 @media (prefers-reduced-motion:reduce){.logo-track{animation:none}}
 @media (max-width:760px){
-  .logo-item{width:130px;height:68px}
+  .logo-item{width:133px;height:71px}
   .logo-track{gap:16px}
 }
