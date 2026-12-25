@@ -1,6 +1,16 @@
 (function () {
   'use strict';
 
+  /* ============================================================
+     Web3Forms access keys
+     ============================================================ */
+  var WEB3FORMS_KEYS = {
+    'enquiry-form': 'c772a0c1-a7ea-4b14-96f9-b74ca1292ab1',
+    'quote-form': 'be711407-8962-4d2b-97a3-d9a60f83467c'
+  };
+
+  var WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+
   /* ---------- Mobile navigation ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('nav');
@@ -173,74 +183,131 @@
   if (year) year.textContent = new Date().getFullYear();
 
   /* ---------- Forms ---------- */
-  var readForm = function (form) {
-    var get = function (name) {
+  var getErrorBox = function (form) {
+    var box = form.querySelector('.form-error');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'form-error';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'display:none;background:#FDF2F2;border:1px solid #F3C2C2;' +
+        'border-radius:14px;padding:16px 18px;color:#9B1C1C;font-size:.92rem;margin-bottom:16px;';
+      form.insertBefore(box, form.firstChild);
+    }
+    return box;
+  };
+
+  var showError = function (form, message) {
+    var box = getErrorBox(form);
+    box.textContent = message;
+    box.style.display = 'block';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  var clearError = function (form) {
+    var box = form.querySelector('.form-error');
+    if (box) { box.style.display = 'none'; box.textContent = ''; }
+  };
+
+  var buildSummary = function (form) {
+    var val = function (name) {
       var el = form.elements[name];
       return el && el.value ? el.value.trim() : '';
     };
     var products = Array.prototype.slice
       .call(form.querySelectorAll('input[name="product"]:checked'))
       .map(function (c) { return c.value; });
-    return { get: get, products: products };
+
+    if (form.id === 'quote-form') {
+      return [
+        'New quote request - Colours Impression',
+        '',
+        'Products: ' + (products.length ? products.join(', ') : '-'),
+        'Quantity: ' + (val('quantity') || '-') + ' pcs',
+        'Matter: ' + (val('matter') || '-'),
+        'State: ' + (val('state') || '-'),
+        'City: ' + (val('city') || '-'),
+        'Address: ' + (val('address') || '-'),
+        'Phone: ' + val('phone'),
+        'Email: ' + val('email')
+      ].join('\n');
+    }
+
+    return [
+      'New enquiry - Colours Impression',
+      '',
+      'Name: ' + val('name'),
+      'Email: ' + val('email'),
+      'Phone: ' + val('phone'),
+      'Products: ' + (products.length ? products.join(', ') : '-'),
+      '',
+      'Message:',
+      val('message') || '-'
+    ].join('\n');
   };
 
-  var finish = function (form, text, subject) {
-    var wa = document.getElementById('success-wa');
-    var mail = document.getElementById('success-mail');
-    if (wa) wa.href = 'https://wa.me/919560725999?text=' + encodeURIComponent(text);
-    if (mail) mail.href = 'mailto:sales@coloursimpression.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+  var handleForm = function (form, subject) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearError(form);
 
-    var success = document.getElementById('form-success');
-    if (success) {
-      success.classList.add('show');
-      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-    form.reset();
-    Array.prototype.forEach.call(form.querySelectorAll('input[type="checkbox"]'), function (b) {
-      b.dispatchEvent(new Event('change'));
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      var key = WEB3FORMS_KEYS[form.id];
+      if (!key) {
+        showError(form, 'This form is not configured yet. Please call 9711450039 or WhatsApp 9560725999.');
+        return;
+      }
+
+      var data = new FormData(form);
+
+      var products = data.getAll('product');
+      data.delete('product');
+      if (products.length) { data.append('Products', products.join(', ')); }
+
+      data.append('access_key', key);
+      data.append('subject', subject);
+      data.append('from_name', 'Colours Impression Website');
+      data.append('replyto', (form.elements.email && form.elements.email.value) || '');
+
+      var button = form.querySelector('button[type="submit"]');
+      var label = button ? button.textContent : '';
+      if (button) { button.disabled = true; button.textContent = 'Sending...'; }
+
+      fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (res) {
+          if (!res.success) {
+            throw new Error(res.message || 'The message could not be sent.');
+          }
+
+          var success = document.getElementById('form-success');
+          if (success) {
+            success.classList.add('show');
+            success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+
+          form.reset();
+          Array.prototype.forEach.call(form.querySelectorAll('input[type="checkbox"]'), function (b) {
+            b.dispatchEvent(new Event('change'));
+          });
+        })
+        .catch(function (err) {
+          showError(form, 'Sorry, your message could not be sent (' + err.message +
+            '). Please call 9711450039 or WhatsApp 9560725999.');
+        })
+        .then(function () {
+          if (button) { button.disabled = false; button.textContent = label; }
+        });
     });
   };
 
   var enquiry = document.getElementById('enquiry-form');
-  if (enquiry) {
-    enquiry.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!enquiry.checkValidity()) { enquiry.reportValidity(); return; }
-      var f = readForm(enquiry);
-      var text = [
-        'New enquiry - Colours Impression',
-        '',
-        'Name: ' + f.get('name'),
-        'Email: ' + f.get('email'),
-        'Phone: ' + f.get('phone'),
-        'Products: ' + (f.products.length ? f.products.join(', ') : '-'),
-        '',
-        'Message:',
-        f.get('message') || '-'
-      ].join('\n');
-      finish(enquiry, text, 'Website enquiry - ' + (f.products.length ? f.products.join(', ') : 'Stamping products'));
-    });
-  }
+  if (enquiry) { handleForm(enquiry, 'New website enquiry - Colours Impression'); }
 
   var quote = document.getElementById('quote-form');
-  if (quote) {
-    quote.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!quote.checkValidity()) { quote.reportValidity(); return; }
-      var f = readForm(quote);
-      var text = [
-        'New quote request - Colours Impression',
-        '',
-        'Products: ' + (f.products.length ? f.products.join(', ') : '-'),
-        'Quantity: ' + (f.get('quantity') || '-') + ' pcs',
-        'Matter: ' + (f.get('matter') || '-'),
-        'State: ' + (f.get('state') || '-'),
-        'City: ' + (f.get('city') || '-'),
-        'Address: ' + (f.get('address') || '-'),
-        'Phone: ' + f.get('phone'),
-        'Email: ' + f.get('email')
-      ].join('\n');
-      finish(quote, text, 'Quote request - ' + (f.products.length ? f.products.join(', ') : 'Stamping products'));
-    });
-  }
+  if (quote) { handleForm(quote, 'New quote request - Colours Impression'); }
 })();
