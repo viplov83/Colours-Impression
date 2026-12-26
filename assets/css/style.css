@@ -561,3 +561,8 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
   .prod-item,.prod-item:nth-child(even){grid-template-columns:1fr;gap:20px}
   .prod-item:nth-child(even) .prod-media{order:0}
 }
+/* product tile images */
+.product-thumb img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:2;
+}
