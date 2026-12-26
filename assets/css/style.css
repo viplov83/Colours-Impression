@@ -594,3 +594,21 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
     0 0 18px rgba(255,255,255,.85),
     0 0 32px rgba(255,255,255,.6);
 }
+/* page-hero-copy-card */
+.page-hero-copy{
+  display:inline-block;
+  max-width:100%;
+  background:rgba(255,255,255,.94);
+  border-radius:20px;
+  padding:clamp(20px,3vw,30px) clamp(22px,3.5vw,36px);
+  box-shadow:0 24px 48px -32px rgba(0,0,0,.55);
+}
+.page-hero--img h1,
+.page-hero--img p,
+.page-hero--img .crumbs,
+.page-hero--img .crumbs a{
+  text-shadow:none;
+  color:#14100C;
+}
+.page-hero--img .crumbs,
+.page-hero--img .crumbs a{color:#7A6A60}
