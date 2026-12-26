@@ -612,3 +612,16 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
 }
 .page-hero--img .crumbs,
 .page-hero--img .crumbs a{color:#7A6A60}
+/* product specification list */
+.spec-title{
+  font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--deep);margin:20px 0 10px;
+}
+.spec-list{display:block;margin:0}
+.spec-list li{
+  display:flex;justify-content:space-between;gap:18px;
+  padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem;
+}
+.spec-list li:last-child{border-bottom:0}
+.spec-list li span{color:#7A6A60}
+.spec-list li strong{color:var(--ink);font-weight:600;text-align:right}
