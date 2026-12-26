@@ -583,3 +583,14 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
 }
 /* page-hero-no-scrim */
 .page-hero--img::after{display:none}
+/* page-hero-text-readable */
+.page-hero--img h1,
+.page-hero--img p,
+.page-hero--img .crumbs,
+.page-hero--img .crumbs a{
+  color:#14100C;
+  text-shadow:
+    0 0 8px rgba(255,255,255,.95),
+    0 0 18px rgba(255,255,255,.85),
+    0 0 32px rgba(255,255,255,.6);
+}
