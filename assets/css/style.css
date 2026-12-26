@@ -645,3 +645,16 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
   color:rgba(255,255,255,.88);
   text-shadow:0 1px 8px rgba(0,0,0,.5);
 }
+/* prod-media-natural */
+.prod-media{
+  aspect-ratio:auto;
+  min-height:220px;
+  background:#FFF9F0;
+}
+.prod-media img{
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
