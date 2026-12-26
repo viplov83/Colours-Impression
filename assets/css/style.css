@@ -625,3 +625,23 @@ a.social-item:hover{background:#1eb257;transform:translateY(-2px)}
 .spec-list li:last-child{border-bottom:0}
 .spec-list li span{color:#7A6A60}
 .spec-list li strong{color:var(--ink);font-weight:600;text-align:right}
+/* page-hero-banner-final */
+.page-hero--img::after{
+  display:block;
+  background:linear-gradient(100deg,rgba(18,14,10,.74) 0%,rgba(18,14,10,.56) 40%,rgba(18,14,10,.18) 70%,rgba(18,14,10,0) 100%);
+}
+.page-hero-copy{
+  background:transparent;
+  box-shadow:none;
+  padding:0;
+  border-radius:0;
+}
+.page-hero--img h1{
+  color:#ffffff;
+  text-shadow:0 2px 18px rgba(0,0,0,.45);
+}
+.page-hero--img .crumbs,
+.page-hero--img .crumbs a{
+  color:rgba(255,255,255,.88);
+  text-shadow:0 1px 8px rgba(0,0,0,.5);
+}
